@@ -1,0 +1,25 @@
+name: Technical evidence
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: g++ -std=c++17 -O2 -pthread main.cpp -o db
+      - name: Verify and benchmark
+        run: |
+          set -o pipefail
+          ./db > server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          python3 tests/verify_api.py | tee evidence.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vector-evidence
+          path: |
+            evidence.txt
+            server.log
