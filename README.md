@@ -131,8 +131,8 @@ You should see both models listed.
 Open **PowerShell** and run:
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/VectorDB.git
-cd VectorDB
+git clone https://github.com/Nandini905/Your_OWN_Ai.git
+cd Your_OWN_Ai
 ```
 
 *(Replace `YOUR_USERNAME` with the actual GitHub username)*
@@ -344,3 +344,10 @@ Recompile and restart.
 ## License
 
 MIT — use this however you want.
+
+
+## Reproducible technical evidence
+
+[![Technical evidence CI](https://github.com/Nandini905/Your_OWN_Ai/actions/workflows/technical-evidence.yml/badge.svg?branch=technical-evidence)](https://github.com/Nandini905/Your_OWN_Ai/actions/workflows/technical-evidence.yml)
+
+The CI suite builds the C++17 server, inserts 300 seeded synthetic 16-dimensional vectors, runs 50 cosine top-5 queries, measures median internal search latency and recall against brute force, and checks invalid dimensions and deletion. HTTP insertion time includes request overhead. Results are published as CI artifacts; no minimum recall threshold is asserted. Ollama and 768-dimensional RAG are outside this test scope.
